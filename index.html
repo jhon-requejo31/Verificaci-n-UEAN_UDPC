@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vertientes Pisqui y Ucayali · IIEE de comunidades nativas · PAE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="styles.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@turf/turf@7.1.0/turf.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+<nav class="side" id="nav">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="22" height="22"><path d="M4 22c4-6 8 2 12-4s8-2 12-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M4 27c4-4 8 1 12-2.5s8-1 12-5" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/></svg>
+    </span>
+    <div><b>Vertientes</b><small>Pisqui · Ucayali · PAE</small></div>
+  </div>
+  <button data-t="res" class="on"><i>◎</i>Resumen ejecutivo</button>
+  <button data-t="map"><i>⌖</i>Mapa interactivo</button>
+  <div class="grp">Análisis</div>
+  <button data-t="cap"><i>⧉</i>Capas UDPC y UEAN</button>
+  <button data-t="dis"><i>↔</i>Distancia a los ríos</button>
+  <button data-t="dir"><i>✎</i>Direcciones</button>
+  <button data-t="qa"><i>⚑</i>Control de calidad</button>
+  <div class="grp">Datos</div>
+  <button data-t="tab"><i>☰</i>Base de datos</button>
+  <button data-t="met"><i>ⓘ</i>Metodología</button>
+  <div class="side-foot" id="sideFoot"></div>
+</nav>
+
+<div class="main">
+  <header class="hero">
+    <div class="hero-txt">
+      <span class="tag">SIC · UDPC · Programa de Alimentación Escolar</span>
+      <h1 id="ttl">Resumen ejecutivo</h1>
+      <p class="sub">IIEE de comunidades nativas y su cercanía a los ríos Pisqui y Ucayali</p>
+    </div>
+    <div class="hr">
+      <button class="btn g" data-x="csv" title="Descargar lo filtrado en CSV">⬇ CSV</button>
+      <button class="btn g" data-x="xls" title="Descargar lo filtrado en Excel">⬇ Excel</button>
+      <button class="btn g" data-x="geo" title="Descargar lo filtrado en GeoJSON">⬇ GeoJSON</button>
+      <button class="btn g" data-x="pdf" title="Imprimir o guardar en PDF">🖨</button>
+      <button class="btn g" id="theme" title="Modo claro u oscuro">☾ Tema</button>
+    </div>
+  </header>
+
+  <section class="bar" id="bar">
+    <div class="layers" id="layers"></div>
+    <div class="row" id="fBasic"></div>
+    <details id="adv">
+      <summary>Filtros avanzados de proximidad y calidad <span id="advN" class="pill"></span></summary>
+      <div class="row" id="fAdv"></div>
+      <div class="row sliders">
+        <div class="sl"><label>Distancia máxima al Ucayali <b id="vU"></b></label><input type="range" id="sU" min="0" max="90" step="0.5"></div>
+        <div class="sl"><label>Distancia máxima al Pisqui <b id="vP"></b></label><input type="range" id="sP" min="0" max="160" step="0.5"></div>
+        <div class="sl"><label>Combinar distancias</label>
+          <div class="seg" id="segMode"><button data-m="and" class="on">Ambas condiciones</button><button data-m="or">Cualquiera</button></div></div>
+      </div>
+    </details>
+    <div class="metaRow"><div class="meta" id="meta"></div><div class="chips" id="chips"></div><button class="btn sm ghost" id="reset">✕ Limpiar filtros</button></div>
+  </section>
+
+  <main class="wrap" id="out"><div class="card">Cargando datos…</div></main>
+  <section class="mapwrap" id="mapView" hidden>
+    <div id="map"></div>
+    <div class="mapPanel" id="mapPanel"></div>
+  </section>
+  <footer class="foot">Fuentes: Listado SSEE ríos Pisqui y Ucayali (UDPC) · Resumen CAE capacitados (UEAN, SIGO 01/12/2026) · Listado PAE 2026 II · Padrón web ESCALE 03/12/2026 · Ríos: Natural Earth (Ucayali) y trazo aproximado (Pisqui) · Mapa © OpenStreetMap, CARTO, Esri</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script src="data.js"></script>
+<script defer src="script.js"></script>
+</body>
+</html>

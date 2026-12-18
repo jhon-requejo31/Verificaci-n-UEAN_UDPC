@@ -1,0 +1,13 @@
+Vertientes Pisqui y Ucayali - IIEE de comunidades nativas (PAE)
+
+Para verla: abre index.html en el navegador (con internet, para el mapa base y las librerías).
+Para publicarla: sube la carpeta completa a cualquier hosting estático (GitHub Pages, Netlify, servidor web).
+
+Archivos:
+  index.html, styles.css, script.js  -> la página
+  data.js                            -> base integrada (1360 IIEE) y trazos de los ríos
+  datos/iiee_rios_pisqui_ucayali.csv / .xlsx / .geojson -> la misma base para Excel, Stata, QGIS o ArcGIS
+
+Capas: UDPC (149), UEAN (474) y CCNN del Listado PAE 2026 II (1356, referencia).
+Fuentes: Listado SSEE ríos Pisqui y Ucayali, Resumen CAE capacitados (SIGO 01/12/2026),
+Listado PAE 2026 II, Padrón web ESCALE 03/12/2026, Natural Earth (Ucayali), trazo aproximado (Pisqui).
